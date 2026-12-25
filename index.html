@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aryan Techie</title>
-<meta name="description" content="Aryan Techie (Aryan Jangra) makes quiet things for loud screens. One paragraph, and one question: why are you here?">
-<!-- Search engines should list the full site instead -->
-<link rel="canonical" href="https://aryantechie.com/">
-<meta property="og:type" content="website">
+<title>Aryan Jangra, known online as Aryan Techie</title>
+<meta name="description" content="Aryan Jangra, known online as Aryan Techie, is a software engineer at Lane, a design engineer at Once UI, an IIT Patna student and the founder of AROICE.">
+<link rel="canonical" href="https://me.aroice.in/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="profile">
+<meta property="profile:first_name" content="Aryan">
+<meta property="profile:last_name" content="Jangra">
+<meta property="profile:username" content="aryantechie">
+<meta property="og:url" content="https://me.aroice.in/">
+<meta property="og:site_name" content="Aryan Jangra">
 <meta property="og:title" content="Aryan Techie">
 <meta property="og:description" content="One paragraph, and one question: why are you here?">
 <meta property="og:image" content="https://me.aroice.in/assets/share.jpg">
@@ -19,13 +24,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <style>
+  /* Geist (SIL Open Font License), cut down to the letters this page uses. It travels inside the
+     page, so the text is never drawn in another font first and no line jumps */
   @font-face {
     font-family: Geist;
-    src: url(assets/geist.woff2) format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
+    src: url(data:font/woff2;base64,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) format("woff2");
+    font-weight: 450 600;
   }
 
   :root {
@@ -122,11 +128,12 @@
     object-fit: cover;
     object-position: var(--at, 50% 50%);
     opacity: 0;
+    visibility: hidden;
     filter: brightness(0);
-    transition: opacity 0.35s ease-out, filter 0.8s ease-out;
+    transition: opacity 0.35s ease-out, visibility 0.35s, filter 0.8s ease-out;
   }
 
-  .shot img.on { opacity: 1; filter: none; }
+  .shot img.on { opacity: 1; visibility: visible; filter: none; }
 
   .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -192,26 +199,44 @@
 <body>
 
 <div class="shot" style="order: 1">
-  <picture><source media="(max-width: 30rem), (max-height: 30rem)" srcset="assets/garden-phone.webp"><img class="on" data-why="" src="assets/garden.webp" fetchpriority="high" style="--at: 42% 0; --at-phone: 50% 8%" alt="Aryan standing on a garden path at night, under a single lamp"></picture>
-  <picture><source media="(max-width: 30rem), (max-height: 30rem)" data-srcset="assets/hire-podium-phone.webp"><img data-why="hire" data-src="assets/hire-podium.webp" style="--at: 50% 30%; --at-phone: 50% 29%" alt=""></picture>
-  <img data-why="read" data-src="assets/read-book.webp" style="--at: 50% 60%; --at-phone: 50% 82%" alt="">
-  <picture><source media="(max-width: 30rem), (max-height: 30rem)" data-srcset="assets/tools-phone.webp"><img data-why="tools" data-src="assets/tools.webp" style="--at: 78% 50%; --at-phone: 50% 75%" alt=""></picture>
-  <picture><source media="(max-width: 30rem), (max-height: 30rem)" data-srcset="assets/talk-phone.webp"><img data-why="talk" data-src="assets/talk.webp" style="--at: 50% 30%; --at-phone: 50% 36%" alt=""></picture>
-  <img data-why="idea" data-src="assets/idea.webp" style="--at: 100% 100%; --at-phone: 50% 100%" alt="">
+  <picture>
+    <source type="image/avif" srcset="assets/garden-860.avif 860w, assets/garden.avif 1201w" sizes="(max-width: 30rem) 66vw, (max-height: 30rem) 50vw, max(38vw, 75vh)">
+    <img class="on" data-why="" src="assets/garden.webp" fetchpriority="high" style="--at: 42% 0; --at-phone: 50% 8%" alt="Aryan Techie standing on a garden path at night, under a single lamp">
+  </picture>
+  <picture>
+    <source type="image/avif" data-srcset="assets/hire-podium.avif 900w" sizes="(max-width: 30rem) 66vw, (max-height: 30rem) 50vw, max(38vw, 56vh)">
+    <img data-why="hire" data-src="assets/hire-podium.webp" style="--at: 50% 30%; --at-phone: 50% 29%" alt="Aryan Techie at the podium at Omarchy New Delhi, with Omarchy running on the laptops in the audience">
+  </picture>
+  <picture>
+    <source type="image/avif" data-srcset="assets/read-book.avif 573w" sizes="(max-width: 30rem) 66vw, (max-height: 30rem) 50vw, max(38vw, 60vh)">
+    <img data-why="read" data-src="assets/read-book.webp" style="--at: 50% 60%; --at-phone: 50% 82%" alt="A hand holding White Nights by Fyodor Dostoevsky open in the dark">
+  </picture>
+  <picture>
+    <source type="image/avif" data-srcset="assets/tools-860.avif 860w, assets/tools.avif 1080w" sizes="(max-width: 30rem) 66vw, (max-height: 30rem) 50vw, max(38vw, 100vh)">
+    <img data-why="tools" data-src="assets/tools.webp" style="--at: 78% 50%; --at-phone: 50% 75%" alt="Framed prints on a dark desk under a backlit keyboard, one with the burning Ashes logo">
+  </picture>
+  <picture>
+    <source type="image/avif" data-srcset="assets/talk-860.avif 860w, assets/talk.avif 1080w" sizes="(max-width: 30rem) 66vw, (max-height: 30rem) 50vw, max(38vw, 56vh)">
+    <img data-why="talk" data-src="assets/talk.webp" style="--at: 50% 30%; --at-phone: 50% 36%" alt="A cup of tea and the book Zero to One on a café table, seen from the seat across">
+  </picture>
+  <picture>
+    <source type="image/avif" data-srcset="assets/idea-860.avif 860w, assets/idea.avif 1080w" sizes="(max-width: 30rem) 66vw, (max-height: 30rem) 50vw, max(38vw, 57vh)">
+    <img data-why="idea" data-src="assets/idea.webp" style="--at: 100% 100%; --at-phone: 50% 100%" alt="A memento mori calendar on a keyboard, with the words: it’s life, remember you must die">
+  </picture>
 </div>
 
 <main class="slate">
   <div class="text">
     <h1 class="lit" data-for="hire">I’m Aryan Techie, and I make quiet things for loud screens.</h1>
-    <p data-for="hire">By day I’m a software engineer at <a href="https://inlane.in">Lane</a>, a design engineer at <a href="https://once-ui.com">Once UI</a>, and a computer science student at IIT Patna.</p>
-    <p data-for="tools">At night, lights low, I build the tools I can’t find: <a href="https://graphite.aroice.in">Graphite</a> for writing one sentence at a time, <a href="https://ashes.aroice.in">Ashes</a> for remembering that time runs out, <a href="https://dekko.aroice.in">Dekko</a> for the old phone in your drawer, and soon <a href="https://why.aroice.in">WHY</a>, for asking what you opened that tab for.</p>
-    <p data-for="hire">I lead design for GDG New Delhi and <a href="https://knotic.co">KNOTiC</a>, so if you’ve been to a developer event in Delhi, you may have stared at my slides.</p>
+    <p data-for="hire">On paper I’m Aryan Jangra. By day I’m a software engineer at <a href="https://inlane.in">Lane</a>, a design engineer at <a href="https://once-ui.com">Once UI</a>, and a computer science student at IIT Patna.</p>
+    <p data-for="tools">At night, lights low, I run <a href="https://aroice.in">AROICE</a>, my own studio, and build the tools I can’t find: <a href="https://graphite.aroice.in">Graphite</a> for writing one sentence at a time, <a href="https://ashes.aroice.in">Ashes</a> for remembering that time runs out, <a href="https://dekko.aroice.in">Dekko</a> for the old phone in your drawer, and soon <a href="https://why.aroice.in">WHY</a>, for asking what you opened that tab for.</p>
+    <p data-for="hire">I lead design for GDG New Delhi and <a href="https://www.knotic.co/">KNOTiC</a>, so if you’ve been to a developer event in Delhi, you may have stared at my slides.</p>
     <p data-for="hire">Superhuman Rudra and I <a href="https://www.instagram.com/p/DgWVdWdDNYt/">won the capture-the-flag</a> at the Rajasthan Police’s cyber security hackathon, and came second in the 24-hour build.</p>
     <p data-for="read">When a thought won’t leave me alone I write it down, which is how I ended up with essays about <a href="https://aryantechie.com/blog/life-is-a-double-pendulum">pendulums</a>, <a href="https://aryantechie.com/blog/procrastination-is-not-laziness">procrastination</a>, <a href="https://aryantechie.com/blog/the-moon-has-craters">the moon</a>, and <a href="https://aryantechie.com/blog/the-art-of-owning-your-machine">my ex, Windows&nbsp;11</a>.</p>
     <p data-for="read"><a href="https://aryantechie.com/blog/everything-is-a-remix">None of this is original</a>, and all of it is mine.</p>
-    <p data-for="hire read">The long version is at <a href="https://aryantechie.com">aryantechie.com</a>.</p>
-    <p data-for="talk">Write to me at <a href="mailto:aryan@aroice.in">aryan@aroice.in</a>, or find me on <a href="https://x.com/aryantechie">X</a>, <a href="https://github.com/aryan-techie">GitHub</a>, <a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a> and <a href="https://youtube.com/@aroice">YouTube</a>.</p>
-    <p data-for="idea">You’ve been here for <span class="seconds">a few seconds</span>. If you don’t know why, close the tab and go make something.</p>
+    <p data-for="hire read">The long version is at <a rel="me" href="https://aryantechie.com">aryantechie.com</a>.</p>
+    <p data-for="talk">Write to me at <a href="mailto:aryan@aroice.in">aryan@aroice.in</a>, or find me on <a rel="me" href="https://x.com/aryantechie">X</a>, <a rel="me" href="https://github.com/aryan-techie">GitHub</a>, <a rel="me" href="https://www.linkedin.com/in/aryantechie">LinkedIn</a> and <a href="https://www.youtube.com/@aroice">YouTube</a>.</p>
+    <p data-for="idea"><span data-nosnippet>You’ve been here for <span class="seconds">a few seconds</span>.</span> If you don’t know why, close the tab and go make something.</p>
   </div>
 
   <nav class="why" aria-labelledby="question">
@@ -227,6 +252,234 @@
   <p class="status" role="status"></p>
 </main>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://me.aroice.in/#website",
+   "url": "https://me.aroice.in/",
+   "name": "Aryan Jangra",
+   "alternateName": [
+    "Aryan Techie",
+    "me.aroice.in"
+   ],
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://aryantechie.com/#person"
+   }
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://me.aroice.in/#webpage",
+   "url": "https://me.aroice.in/",
+   "name": "Aryan Jangra, known online as Aryan Techie",
+   "isPartOf": {
+    "@id": "https://me.aroice.in/#website"
+   },
+   "mainEntity": {
+    "@id": "https://aryantechie.com/#person"
+   },
+   "inLanguage": "en",
+   "dateCreated": "2026-12-26T02:07:46+05:30",
+   "dateModified": "2026-12-26T03:00:00+05:30",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://me.aroice.in/assets/garden.webp",
+    "width": 1201,
+    "height": 1600,
+    "caption": "Aryan Techie standing on a garden path at night, under a single lamp"
+   },
+   "hasPart": [
+    {
+     "@type": "BlogPosting",
+     "@id": "https://aryantechie.com/blog/the-moon-has-craters#article",
+     "headline": "The Moon Has Craters",
+     "url": "https://aryantechie.com/blog/the-moon-has-craters",
+     "datePublished": "2026-11-01T00:00:00+05:30",
+     "author": {
+      "@id": "https://aryantechie.com/#person"
+     }
+    },
+    {
+     "@type": "BlogPosting",
+     "@id": "https://aryantechie.com/blog/the-art-of-owning-your-machine#article",
+     "headline": "The Art of Owning Your Machine",
+     "url": "https://aryantechie.com/blog/the-art-of-owning-your-machine",
+     "datePublished": "2026-10-26T00:00:00+05:30",
+     "author": {
+      "@id": "https://aryantechie.com/#person"
+     }
+    },
+    {
+     "@type": "BlogPosting",
+     "@id": "https://aryantechie.com/blog/procrastination-is-not-laziness#article",
+     "headline": "Procrastination Isn't Laziness",
+     "url": "https://aryantechie.com/blog/procrastination-is-not-laziness",
+     "datePublished": "2025-12-20T00:00:00+05:30",
+     "author": {
+      "@id": "https://aryantechie.com/#person"
+     }
+    },
+    {
+     "@type": "BlogPosting",
+     "@id": "https://aryantechie.com/blog/everything-is-a-remix#article",
+     "headline": "Everything is a Remix",
+     "url": "https://aryantechie.com/blog/everything-is-a-remix",
+     "datePublished": "2025-10-01T00:00:00+05:30",
+     "author": {
+      "@id": "https://aryantechie.com/#person"
+     }
+    },
+    {
+     "@type": "BlogPosting",
+     "@id": "https://aryantechie.com/blog/life-is-a-double-pendulum#article",
+     "headline": "Life is a Double Pendulum",
+     "url": "https://aryantechie.com/blog/life-is-a-double-pendulum",
+     "datePublished": "2025-09-16T00:00:00+05:30",
+     "author": {
+      "@id": "https://aryantechie.com/#person"
+     }
+    }
+   ],
+   "mentions": [
+    {
+     "@type": "CreativeWork",
+     "@id": "https://graphite.aroice.in/#app",
+     "name": "Graphite",
+     "url": "https://graphite.aroice.in/",
+     "creator": {
+      "@id": "https://aryantechie.com/#person"
+     },
+     "publisher": {
+      "@id": "https://aroice.in/#organization"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "@id": "https://ashes.aroice.in/#app",
+     "name": "Ashes",
+     "url": "https://ashes.aroice.in/",
+     "creator": {
+      "@id": "https://aryantechie.com/#person"
+     },
+     "publisher": {
+      "@id": "https://aroice.in/#organization"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "@id": "https://dekko.aroice.in/#app",
+     "name": "Dekko",
+     "url": "https://dekko.aroice.in/",
+     "creator": {
+      "@id": "https://aryantechie.com/#person"
+     },
+     "publisher": {
+      "@id": "https://aroice.in/#organization"
+     }
+    },
+    {
+     "@type": "CreativeWork",
+     "@id": "https://why.aroice.in/#app",
+     "name": "WHY",
+     "url": "https://why.aroice.in/",
+     "creator": {
+      "@id": "https://aryantechie.com/#person"
+     },
+     "publisher": {
+      "@id": "https://aroice.in/#organization"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://aryantechie.com/#person",
+   "name": "Aryan Techie",
+   "alternateName": [
+    "Aryan Jangra",
+    "AryanTechie"
+   ],
+   "givenName": "Aryan",
+   "familyName": "Jangra",
+   "url": "https://aryantechie.com",
+   "image": "https://aryantechie.com/images/avatar.jpg",
+   "email": "aryan@aroice.in",
+   "description": "Aryan Jangra, known online as Aryan Techie, is a software engineer at Lane, a design engineer at Once UI, a computer science student at IIT Patna and the founder of AROICE.",
+   "jobTitle": [
+    "Software Development Engineer",
+    "Design Engineer"
+   ],
+   "worksFor": [
+    {
+     "@type": "Organization",
+     "name": "Lane",
+     "url": "https://inlane.in"
+    },
+    {
+     "@type": "Organization",
+     "name": "Once UI",
+     "url": "https://once-ui.com"
+    }
+   ],
+   "affiliation": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Indian Institute of Technology Patna",
+     "alternateName": "IIT Patna",
+     "url": "https://www.iitp.ac.in"
+    },
+    {
+     "@type": "Organization",
+     "name": "GDG New Delhi",
+     "url": "https://gdg.community.dev/gdg-new-delhi/"
+    },
+    {
+     "@type": "Organization",
+     "name": "KNOTiC",
+     "url": "https://www.knotic.co"
+    }
+   ],
+   "award": [
+    "1st place, Cyber Suraksha CTF, Rajasthan Police Cyber Security Hackathon 2026",
+    "2nd place, 24-hour hackathon, Rajasthan Police Cyber Security Hackathon 2026"
+   ],
+   "knowsAbout": [
+    "Software development",
+    "Design engineering",
+    "Digital wellbeing",
+    "Essay writing"
+   ],
+   "sameAs": [
+    "https://x.com/aryantechie",
+    "https://github.com/aryan-techie",
+    "https://www.linkedin.com/in/aryantechie",
+    "https://www.instagram.com/aryantechie",
+    "https://www.producthunt.com/@aryantechie",
+    "https://aryantechie.substack.com",
+    "https://www.raycast.com/aryantechie"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://aroice.in/#organization",
+   "name": "AROICE",
+   "url": "https://aroice.in",
+   "logo": "https://aroice.in/brand/icon-512.png",
+   "founder": {
+    "@id": "https://aryantechie.com/#person"
+   },
+   "sameAs": [
+    "https://www.youtube.com/@aroice",
+    "https://github.com/aroice-hq"
+   ]
+  }
+ ]
+}
+</script>
+
 <script>
   (function () {
     var sentences = [].slice.call(document.querySelectorAll(".text > *"));
@@ -241,8 +494,8 @@
 
     function load(picture) {
       if (picture.dataset.src) {
-        var small = picture.previousElementSibling;
-        if (small) small.srcset = small.dataset.srcset;
+        var light = picture.previousElementSibling;
+        light.srcset = light.dataset.srcset;
         picture.src = picture.dataset.src;
         delete picture.dataset.src;
       }
@@ -309,7 +562,9 @@
     setInterval(function () { if (!document.hidden) { count += 1; say(); } }, 1000);
 
     light(location.hash.slice(1));
-    addEventListener("load", function () { setTimeout(function () { pictures.forEach(load); }, 300); });
+    // Have the other pictures ready before anyone answers, unless the visitor is saving data
+    var saving = navigator.connection && navigator.connection.saveData;
+    if (!saving) addEventListener("load", function () { setTimeout(function () { pictures.forEach(load); }, 300); });
   })();
 </script>
 </body>
