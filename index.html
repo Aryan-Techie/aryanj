@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aryan Techie</title>
+<meta name="description" content="Aryan Techie (Aryan Jangra) makes quiet things for loud screens. One paragraph, and one question: why are you here?">
+<!-- Temporary address: keep it out of search until the page has its own domain -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aryan Techie">
+<meta property="og:description" content="One paragraph, and one question: why are you here?">
+<meta property="og:image" content="https://aryan-techie.github.io/aryanj/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why are you here? Aryan standing on a garden path at night.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@aryantechie">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: Geist;
+    src: url(assets/geist.woff2) format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: dark;
+    --black: #000;
+    --lit: #fff;
+    --dim: #767676;
+    --margin: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--black); -webkit-text-size-adjust: 100%; }
+
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 38vw;
+    min-height: 100svh;
+    color: var(--dim);
+    font: 450 clamp(1.25rem, min(1.9vw, 2.8svh), 2.25rem)/1.36 Geist, system-ui, sans-serif;
+    letter-spacing: -0.022em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The slate: one paragraph, and the question under it */
+  .slate {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--margin) var(--margin) 0;
+  }
+
+  .text { max-width: 33em; }
+
+  .text > * {
+    display: inline;
+    font: inherit;
+    transition: color 0.4s ease-out;
+  }
+
+  .text .lit { color: var(--lit); }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 0.2em;
+  }
+
+  .seconds { font-variant-numeric: tabular-nums; }
+
+  .why {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.1em;
+    padding: 1.25rem 0 calc(var(--margin) - 0.6rem);
+    background: var(--black);
+  }
+
+  /* Lines sink into the dark instead of being cut in half */
+  .why::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 1.5rem;
+    background: linear-gradient(transparent, var(--black));
+    pointer-events: none;
+  }
+
+  .why h2 { width: 100%; color: var(--lit); font-size: 2em; font-weight: 600; line-height: 1.1; letter-spacing: -0.045em; }
+
+  .why ul { display: flex; flex-wrap: wrap; column-gap: 0.9em; list-style: none; }
+
+  .why li a {
+    display: block;
+    padding-block: 0.6rem;
+    transition: color 0.2s ease-out;
+  }
+
+  .why [aria-current] { color: var(--lit); text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+  /* The one picture. Changing it works like a light: out, then on */
+  .shot { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+  .shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--at, 50% 50%);
+    opacity: 0;
+    filter: brightness(0);
+    transition: opacity 0.35s ease-out, filter 0.8s ease-out;
+  }
+
+  .shot img.on { opacity: 1; filter: none; }
+
+  .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  :focus-visible { outline: 2px solid var(--lit); outline-offset: 4px; border-radius: 2px; }
+
+  @media (hover: hover) {
+    .text > :hover, .why li a:hover { color: var(--lit); }
+    a:hover { text-decoration-color: currentColor; }
+  }
+
+  .why li a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .why li a:active { color: var(--lit); }
+
+  /* On a phone the picture stays up top and the paragraph moves under it */
+  @media (max-width: 48rem) and (min-height: 30.01rem), (max-width: 30rem) {
+    body { display: block; font-size: clamp(1.0625rem, 5.4vw, 1.25rem); }
+    .shot { height: 38svh; z-index: 2; }
+    .shot img { object-position: var(--at-phone, 50% 50%); }
+    .slate { min-height: 62svh; padding-top: 0; }
+
+    /* The same fade under the picture as above the question */
+    .slate::before {
+      content: "";
+      position: sticky;
+      top: 38svh;
+      z-index: 1;
+      flex: none;
+      height: 1.5rem;
+      background: linear-gradient(var(--black) 15%, transparent);
+      pointer-events: none;
+    }
+
+    .text { flex: 1; padding-bottom: 1.75rem; }
+    .why {
+      display: block;
+      margin-inline: calc(var(--margin) * -1);
+      padding: 0.75rem var(--margin) max(0.5rem, env(safe-area-inset-bottom));
+      font-size: clamp(0.875rem, 4.5vw, 1.0625rem);
+    }
+    .why h2 { font-size: 1.625rem; }
+    .why li a { padding-block: 0.75rem; }
+  }
+
+  @media (max-width: 30rem) {
+    .why ul { justify-content: space-between; column-gap: 0.4em; }
+  }
+
+  /* Phone held sideways: picture beside the text, the question on two short lines */
+  @media (min-width: 30.01rem) and (max-width: 60rem) and (max-height: 30rem) {
+    body { font-size: 1.125rem; }
+    .slate { padding: 1.25rem 1.5rem 0 max(1.5rem, env(safe-area-inset-left)); }
+    .text { padding-bottom: 1.25rem; }
+    .why { padding: 0.5rem 0 max(0.25rem, env(safe-area-inset-bottom)); font-size: 1rem; }
+    .why h2 { font-size: 1.25rem; }
+    .why li a { padding-block: 0.65rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shot" style="order: 1">
+  <picture><source media="(max-width: 30rem), (max-height: 30rem)" srcset="assets/garden-phone.webp"><img class="on" data-why="" src="assets/garden.webp" fetchpriority="high" style="--at: 42% 0; --at-phone: 50% 8%" alt="Aryan standing on a garden path at night, under a single lamp"></picture>
+  <picture><source media="(max-width: 30rem), (max-height: 30rem)" data-srcset="assets/hire-podium-phone.webp"><img data-why="hire" data-src="assets/hire-podium.webp" style="--at: 50% 30%; --at-phone: 50% 29%" alt=""></picture>
+  <img data-why="read" data-src="assets/read-book.webp" style="--at: 50% 60%; --at-phone: 50% 82%" alt="">
+  <picture><source media="(max-width: 30rem), (max-height: 30rem)" data-srcset="assets/tools-phone.webp"><img data-why="tools" data-src="assets/tools.webp" style="--at: 78% 50%; --at-phone: 50% 75%" alt=""></picture>
+  <picture><source media="(max-width: 30rem), (max-height: 30rem)" data-srcset="assets/talk-phone.webp"><img data-why="talk" data-src="assets/talk.webp" style="--at: 50% 30%; --at-phone: 50% 36%" alt=""></picture>
+  <img data-why="idea" data-src="assets/idea.webp" style="--at: 100% 100%; --at-phone: 50% 100%" alt="">
+</div>
+
+<main class="slate">
+  <div class="text">
+    <h1 class="lit" data-for="hire">I’m Aryan Techie, and I make quiet things for loud screens.</h1>
+    <p data-for="hire">By day I’m a software engineer at <a href="https://inlane.in">Lane</a>, a design engineer at <a href="https://once-ui.com">Once UI</a>, and a computer science student at IIT Patna.</p>
+    <p data-for="tools">At night, lights low, I build the tools I can’t find: <a href="https://graphite.aroice.in">Graphite</a> for writing one sentence at a time, <a href="https://ashes.aroice.in">Ashes</a> for remembering that time runs out, <a href="https://dekko.aroice.in">Dekko</a> for the old phone in your drawer, and soon <a href="https://why.aroice.in">WHY</a>, for asking what you opened that tab for.</p>
+    <p data-for="hire">I lead design for GDG New Delhi and <a href="https://knotic.co">KNOTiC</a>, so if you’ve been to a developer event in Delhi, you may have stared at my slides.</p>
+    <p data-for="hire">Superhuman Rudra and I <a href="https://www.instagram.com/p/DgWVdWdDNYt/">won the capture-the-flag</a> at the Rajasthan Police’s cyber security hackathon, and came second in the 24-hour build.</p>
+    <p data-for="read">When a thought won’t leave me alone I write it down, which is how I ended up with essays about <a href="https://aryantechie.com/blog/life-is-a-double-pendulum">pendulums</a>, <a href="https://aryantechie.com/blog/procrastination-is-not-laziness">procrastination</a>, <a href="https://aryantechie.com/blog/the-moon-has-craters">the moon</a>, and <a href="https://aryantechie.com/blog/the-art-of-owning-your-machine">my ex, Windows&nbsp;11</a>.</p>
+    <p data-for="read"><a href="https://aryantechie.com/blog/everything-is-a-remix">None of this is original</a>, and all of it is mine.</p>
+    <p data-for="hire read">The long version is at <a href="https://aryantechie.com">aryantechie.com</a>.</p>
+    <p data-for="talk">Write to me at <a href="mailto:aryan@aroice.in">aryan@aroice.in</a>, or find me on <a href="https://x.com/aryantechie">X</a>, <a href="https://github.com/aryan-techie">GitHub</a>, <a href="https://www.linkedin.com/in/aryantechie">LinkedIn</a> and <a href="https://youtube.com/@aroice">YouTube</a>.</p>
+    <p data-for="idea">You’ve been here for <span class="seconds">a few seconds</span>. If you don’t know why, close the tab and go make something.</p>
+  </div>
+
+  <nav class="why" aria-labelledby="question">
+    <h2 id="question">Why are you here?</h2>
+    <ul>
+      <li><a href="#hire">To hire</a></li>
+      <li><a href="#read">To read</a></li>
+      <li><a href="#tools">For tools</a></li>
+      <li><a href="#talk">To talk</a></li>
+      <li><a href="#idea">No idea</a></li>
+    </ul>
+  </nav>
+  <p class="status" role="status"></p>
+</main>
+
+<script>
+  (function () {
+    var sentences = [].slice.call(document.querySelectorAll(".text > *"));
+    var answers = [].slice.call(document.querySelectorAll(".why li a"));
+    var pictures = [].slice.call(document.querySelectorAll(".shot img"));
+    var status = document.querySelector(".status");
+    var seconds = document.querySelector(".seconds");
+    var shot = document.querySelector(".shot");
+    var stacked = matchMedia("(max-width: 48rem) and (min-height: 30.01rem), (max-width: 30rem)");
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+    var current = "";
+
+    function load(picture) {
+      if (picture.dataset.src) {
+        var small = picture.previousElementSibling;
+        if (small) small.srcset = small.dataset.srcset;
+        picture.src = picture.dataset.src;
+        delete picture.dataset.src;
+      }
+    }
+
+    // Light the sentences that answer this reason. No reason: only the first one.
+    function light(why) {
+      var known = answers.some(function (a) { return a.hash === "#" + why; });
+      var changed = current !== (known ? why : "");
+      current = known ? why : "";
+
+      var lit = sentences.filter(function (s, i) {
+        var on = current ? s.dataset.for.split(" ").indexOf(current) > -1 : i === 0;
+        s.classList.toggle("lit", on);
+        return on;
+      });
+
+      answers.forEach(function (a) {
+        if (a.hash === "#" + current) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+
+      pictures.forEach(function (p) {
+        var on = p.dataset.why === current;
+        if (on) load(p);
+        p.classList.toggle("on", on);
+      });
+
+      if (!changed) return;
+      status.textContent = current ? lit.map(function (s) { return s.textContent; }).join(" ") : "";
+
+      // Bring the lit sentence into view. Nothing moves when the whole page already fits.
+      var covered = stacked.matches ? shot.offsetHeight : 0;
+      var top = current ? lit[0].getClientRects()[0].top + scrollY - covered - 24 : 0;
+      scrollTo({ top: top, behavior: still.matches ? "auto" : "smooth" });
+    }
+
+    answers.forEach(function (a) {
+      a.addEventListener("click", function (event) {
+        event.preventDefault();
+        var why = a.hash.slice(1);
+        var next = why === current ? "" : why;
+        // The address keeps the answer, so /#hire can be sent to someone
+        history.replaceState(null, "", next ? "#" + next : location.pathname + location.search);
+        light(next);
+      });
+    });
+
+    addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !current) return;
+      history.replaceState(null, "", location.pathname + location.search);
+      light("");
+    });
+
+    addEventListener("hashchange", function () { light(location.hash.slice(1)); });
+
+    // Counts only the time this tab is really being looked at
+    var count = 0;
+    function say() {
+      var n = count < 60 ? count : Math.floor(count / 60);
+      var text = n + (count < 60 ? " second" : " minute") + (n === 1 ? "" : "s");
+      if (seconds.textContent !== text) seconds.textContent = text;
+    }
+    setInterval(function () { if (!document.hidden) { count += 1; say(); } }, 1000);
+
+    light(location.hash.slice(1));
+    addEventListener("load", function () { setTimeout(function () { pictures.forEach(load); }, 300); });
+  })();
+</script>
+</body>
+</html>
